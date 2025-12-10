@@ -1,2 +1,11 @@
-Ecrire ici votre réponse à la question UML.
-
+Le premier UML utilise une seule classe Event pour gérer à la fois les événements simples et répétitifs, 
+avec la répétition contrôlée par un attribut Repetition et des méthodes comme setRepetition ou setTermination, 
+tandis que la classe Agenda fournit des méthodes telles que addEvent, eventsInDay, isFreeFor et findByTitle. 
+Cette approche offre l’avantage de la simplicité et de la facilité d’extension pour tous les événements,
+mais rend la classe Event lourde et complexe, brouillant la distinction entre événements simples et répétitifs et compliquant les tests unitaires. 
+En revanche, le deuxième UML adopte une hiérarchie Event → RepetitiveEvent → FixedTerminationEvent,
+permettant de spécialiser les attributs et méthodes selon le type d’événement : Event pour les simples, RepetitiveEvent pour les répétitifs, et FixedTerminationEvent 
+our ceux ayant une date de fin ou un nombre d’occurrences.
+Cette organisation améliore la lisibilité, le respect du principe de responsabilité unique et facilite les tests unitaires, 
+tout en offrant plus de flexibilité pour ajouter des types d’événements complexes. Cependant, elle introduit plus de classes, 
+augmente la complexité structurelle et peut compliquer la gestion polymorphique et les opérations communes dans Agenda.
